@@ -1,18 +1,17 @@
 #include "Room.h"
-#include "Command.h"
 
 Room::Room(string description) {
     this->description = description;
 }
 
 void Room::setExits(Room *north, Room *east, Room *south, Room *west) {
-    if (north != NULL)
+    if (north != nullptr)
         exits["north"] = north;
-    if (east != NULL)
+    if (east != nullptr)
         exits["east"] = east;
-    if (south != NULL)
+    if (south != nullptr)
         exits["south"] = south;
-    if (west != NULL)
+    if (west != nullptr)
         exits["west"] = west;
 }
 
@@ -34,7 +33,7 @@ string Room::exitString() {
 Room* Room::nextRoom(string direction) {
     map<string, Room*>::iterator next = exits.find(direction);
     if (next == exits.end())
-        return NULL;
+        return nullptr;
     return next->second;
 }
 
@@ -44,15 +43,12 @@ void Room::addItem(Item *inItem) {
 
 string Room::displayItem() {
     string tempString = "items in room = ";
-    int sizeItems = (itemsInRoom.size());
-    if (itemsInRoom.size() < 1) {
+    int sizeItems = itemsInRoom.size();
+    if (sizeItems < 1) {
         tempString = "no items in room";
-    }
-    else if (itemsInRoom.size() > 0) {
-        int x = (0);
-        for (int n = sizeItems; n > 0; n--) {
-            tempString = tempString + itemsInRoom[x].getShortDescription() + "  ";
-            x++;
+    } else {
+        for (int i = 0; i < sizeItems; i++) {
+            tempString += itemsInRoom[i].getShortDescription() + "  ";
         }
     }
     return tempString;
@@ -63,20 +59,33 @@ int Room::numberOfItems() {
 }
 
 int Room::isItemInRoom(string inString) {
-    int sizeItems = (itemsInRoom.size());
-    if (itemsInRoom.size() < 1) {
-        return false;
-    }
-    else if (itemsInRoom.size() > 0) {
-        int x = (0);
-        for (int n = sizeItems; n > 0; n--) {
-            int tempFlag = inString.compare(itemsInRoom[x].getShortDescription());
-            if (tempFlag == 0) {
-                itemsInRoom.erase(itemsInRoom.begin() + x);
-                return x;
+    int sizeItems = itemsInRoom.size();
+    if (sizeItems < 1) {
+        return -1;
+    } else {
+        for (int i = 0; i < sizeItems; i++) {
+            if (inString.compare(itemsInRoom[i].getShortDescription()) == 0) {
+                return i;
             }
-            x++;
         }
     }
     return -1;
+}
+
+bool Room::getHasItem() {
+    return !itemsInRoom.empty();
+}
+
+Item* Room::getItem() {
+    if (itemsInRoom.empty()) {
+        return nullptr;
+    } else {
+        return &itemsInRoom[0]; // Assuming the first item is the one to be taken
+    }
+}
+
+void Room::setHasItem(bool hasItem) {
+    if (!hasItem && !itemsInRoom.empty()) {
+        itemsInRoom.erase(itemsInRoom.begin());
+    }
 }

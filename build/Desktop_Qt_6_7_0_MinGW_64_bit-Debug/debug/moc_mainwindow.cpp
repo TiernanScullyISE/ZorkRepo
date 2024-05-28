@@ -36,10 +36,19 @@ namespace {
 struct qt_meta_stringdata_CLASSMainWindowENDCLASS_t {};
 constexpr auto qt_meta_stringdata_CLASSMainWindowENDCLASS = QtMocHelpers::stringData(
     "MainWindow",
-    "setConsoleText",
+    "currentRoomChanged",
     "",
+    "setConsoleText",
     "text",
-    "on_lineEdit_returnPressed"
+    "onButtonNorthClicked",
+    "onButtonSouthClicked",
+    "onButtonWestClicked",
+    "onButtonEastClicked",
+    "onButtonMapClicked",
+    "onButtonTakeClicked",
+    "onButtonUseClicked",
+    "onButtonInfoClicked",
+    "onButtonQuitClicked"
 );
 #else  // !QT_MOC_HAS_STRINGDATA
 #error "qtmochelpers.h not found or too old."
@@ -52,19 +61,41 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSMainWindowENDCLASS[] = {
       12,       // revision
        0,       // classname
        0,    0, // classinfo
-       2,   14, // methods
+      11,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
        0,       // flags
-       0,       // signalCount
+       1,       // signalCount
+
+ // signals: name, argc, parameters, tag, flags, initial metatype offsets
+       1,    0,   80,    2, 0x06,    1 /* Public */,
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    1,   26,    2, 0x0a,    1 /* Public */,
-       4,    0,   29,    2, 0x08,    3 /* Private */,
+       3,    1,   81,    2, 0x0a,    2 /* Public */,
+       5,    0,   84,    2, 0x0a,    4 /* Public */,
+       6,    0,   85,    2, 0x0a,    5 /* Public */,
+       7,    0,   86,    2, 0x0a,    6 /* Public */,
+       8,    0,   87,    2, 0x0a,    7 /* Public */,
+       9,    0,   88,    2, 0x0a,    8 /* Public */,
+      10,    0,   89,    2, 0x0a,    9 /* Public */,
+      11,    0,   90,    2, 0x0a,   10 /* Public */,
+      12,    0,   91,    2, 0x0a,   11 /* Public */,
+      13,    0,   92,    2, 0x0a,   12 /* Public */,
+
+ // signals: parameters
+    QMetaType::Void,
 
  // slots: parameters
-    QMetaType::Void, QMetaType::QString,    3,
+    QMetaType::Void, QMetaType::QString,    4,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
     QMetaType::Void,
 
        0        // eod
@@ -79,10 +110,28 @@ Q_CONSTINIT const QMetaObject MainWindow::staticMetaObject = { {
     qt_incomplete_metaTypeArray<qt_meta_stringdata_CLASSMainWindowENDCLASS_t,
         // Q_OBJECT / Q_GADGET
         QtPrivate::TypeAndForceComplete<MainWindow, std::true_type>,
+        // method 'currentRoomChanged'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'setConsoleText'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<QString, std::false_type>,
-        // method 'on_lineEdit_returnPressed'
+        // method 'onButtonNorthClicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'onButtonSouthClicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'onButtonWestClicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'onButtonEastClicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'onButtonMapClicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'onButtonTakeClicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'onButtonUseClicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'onButtonInfoClicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'onButtonQuitClicked'
         QtPrivate::TypeAndForceComplete<void, std::false_type>
     >,
     nullptr
@@ -94,9 +143,27 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         auto *_t = static_cast<MainWindow *>(_o);
         (void)_t;
         switch (_id) {
-        case 0: _t->setConsoleText((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
-        case 1: _t->on_lineEdit_returnPressed(); break;
+        case 0: _t->currentRoomChanged(); break;
+        case 1: _t->setConsoleText((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 2: _t->onButtonNorthClicked(); break;
+        case 3: _t->onButtonSouthClicked(); break;
+        case 4: _t->onButtonWestClicked(); break;
+        case 5: _t->onButtonEastClicked(); break;
+        case 6: _t->onButtonMapClicked(); break;
+        case 7: _t->onButtonTakeClicked(); break;
+        case 8: _t->onButtonUseClicked(); break;
+        case 9: _t->onButtonInfoClicked(); break;
+        case 10: _t->onButtonQuitClicked(); break;
         default: ;
+        }
+    } else if (_c == QMetaObject::IndexOfMethod) {
+        int *result = reinterpret_cast<int *>(_a[0]);
+        {
+            using _t = void (MainWindow::*)();
+            if (_t _q_method = &MainWindow::currentRoomChanged; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
+                *result = 0;
+                return;
+            }
         }
     }
 }
@@ -120,14 +187,20 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 2)
+        if (_id < 11)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 2;
+        _id -= 11;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 2)
+        if (_id < 11)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 2;
+        _id -= 11;
     }
     return _id;
+}
+
+// SIGNAL 0
+void MainWindow::currentRoomChanged()
+{
+    QMetaObject::activate(this, &staticMetaObject, 0, nullptr);
 }
 QT_WARNING_POP

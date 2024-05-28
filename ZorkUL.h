@@ -1,34 +1,42 @@
 #ifndef ZORKUL_H_
 #define ZORKUL_H_
 
-#include <QObject>
 #include <string>
+#include <vector>
+#include <QObject>
 #include "Room.h"
-#include "Command.h"
-#include "Parser.h"
+#include "Item.h"
 
-class MainWindow; // Forward declaration
+class MainWindow;
 
 class ZorkUL : public QObject {
     Q_OBJECT
 
 private:
-    Parser parser;
     Room *currentRoom;
+    Item *currentItem;
+    std::vector<Room*> rooms;
+    std::vector<Item*> items;
     MainWindow *mainWindow;
 
 public:
     ZorkUL(MainWindow *mw);
-    bool update(std::string buffer);
-    void printWelcome();
-    bool processCommand(Command command);
-    void printHelp();
-    void goRoom(Command command);
+    ~ZorkUL();
     void createRooms();
-    std::string go(std::string direction);
+    Room* getCurrentRoom() const;
+    void setCurrentRoom(Room* room);
+    Item* getCurrentItem() const;
+    void setCurrentItem(Item* item);
+
+    void printWelcome();
+    void printHelp();
+    void goRoom(const std::string& direction);
+    void displayMap();
+    void takeItem();
+    void useItem();
 
 signals:
-    void consoleOutput(QString text); // Define a signal
+    void consoleOutput(QString text);
 };
 
-#endif /* ZORKUL_H_ */
+#endif /*ZORKUL_H_*/

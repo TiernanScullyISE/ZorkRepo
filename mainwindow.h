@@ -18,14 +18,29 @@ public:
     void appendToConsole(const QString &text);
 
 public slots:
-    void setConsoleText(QString text); // Define the slot
+    void setConsoleText(QString text);
+    void onButtonNorthClicked();
+    void onButtonSouthClicked();
+    void onButtonWestClicked();
+    void onButtonEastClicked();
+    void onButtonMapClicked();
+    void onButtonTakeClicked();
+    void onButtonUseClicked();
+    void onButtonInfoClicked();
+    void onButtonQuitClicked();
 
-private slots:
-    void on_lineEdit_returnPressed();
+signals:
+    void currentRoomChanged();
 
 private:
     Ui::MainWindow *ui;
     ZorkUL zorkUL; // Create ZorkUL instance
+
+    void setUI();
+    void updateRoomDescription();
+    void updateBackground();
+    void itemNotify();
+    void takeItem();
 };
 
 #endif // MAINWINDOW_H
