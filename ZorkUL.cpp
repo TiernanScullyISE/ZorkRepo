@@ -21,53 +21,31 @@ void ZorkUL::createRooms() {
     std::cout << "Creating rooms..." << std::endl;
 
     Room *ireland, *brazil, *christ, *china, *wall, *italy, *colosseum, *india, *taj, *egypt, *pyramid;
-    Item *boat, *boots, *grail, *compass, *khan, *car, *helmet, *water, *pungi, *camel,*rosetta;
+    Item *boat, *boots, *grail, *compass, *khan, *car, *helmet, *water, *pungi, *camel, *rosetta;
 
-    boat = new Item("Boat to Travel the World");
-    boots = new Item("Hiking Boots to Climb a Mountain");
-    grail = new Item("Holy Grail"); // what jesus drank out of in the last supper
-    compass = new Item("Compass"); //  to find khans tomb
-    khan = new Item("Genghis Khans Headstone");
-    car = new Item("Car"); // all roads lead to rome
+    boat = new Item("Boat");
+    boots = new Item("Hiking Boots");
+    grail = new Item("Holy Grail");
+    compass = new Item("Compass");
+    khan = new Item("Genghis Khan's Ashes");
+    car = new Item("Car");
     helmet = new Item("Gladiator Helmet");
-    water = new Item("Bottle of Water"); // water from ganges will give food poisoning
-    pungi = new Item("Snake Charmers Pungi"); // instrument to charm snake
-    camel = new Item("Camal to Traverse the Desert");
-    rosetta = new Item("Rosetta Stone to Translate Hieroglyphs");
-
+    water = new Item("Bottle of Water");
+    pungi = new Item("Pungi");
+    camel = new Item("Camel");
+    rosetta = new Item("Rosetta Stone");
 
     ireland = new Room("Ireland");
-    // ireland->addItem(boat);
-
     brazil = new Room("Brazil");
-    // brazil->addItem(boots);
-
     christ = new Room("Christ the Redeemer");
-    // christ->addItem(grail);
-
     china = new Room("China");
-    // china->addItem(compass);
-
     wall = new Room("Great Wall of China");
-    // wall->addItem(khan);
-
     italy = new Room("Italy");
-    // italy->addItem(car);
-
     colosseum = new Room("Colosseum");
-    // colosseum->addItem(helmet);
-
     india = new Room("India");
-    // india->addItem(water);
-
     taj = new Room("Taj Mahal");
-    // taj->addItem(pungi);
-
     egypt = new Room("Egypt");
-    // egypt->addItem(camel);
-
     pyramid = new Room("Pyramid of Giza");
-    // pyramid->addItem(rosetta);
 
     ireland->setExits(nullptr, nullptr, italy, brazil);
     brazil->setExits(nullptr, ireland, christ, nullptr);
@@ -83,19 +61,19 @@ void ZorkUL::createRooms() {
 
     currentRoom = ireland;
     rooms = {ireland, brazil, christ, china, wall, italy, colosseum, india, taj, egypt, pyramid};
-    items = {boat,boots,grail,compass, khan, car, helmet, water, pungi, camel, rosetta};
+    items = {boat, boots, grail, compass, khan, car, helmet, water, pungi, camel, rosetta};
 
-    ireland->addItem(items[0]);
-    brazil->addItem(items[1]);
-    christ->addItem(items[2]);
-    china->addItem(items[3]);
-    wall->addItem(items[4]);
-    italy->addItem(items[5]);
-    colosseum->addItem(items[6]);
-    india->addItem(items[7]);
-    taj->addItem(items[8]);
-    egypt->addItem(items[9]);
-    pyramid->addItem(items[10]);
+    ireland->addItem(boat);
+    brazil->addItem(boots);
+    christ->addItem(grail);
+    china->addItem(compass);
+    wall->addItem(khan);
+    italy->addItem(car);
+    colosseum->addItem(helmet);
+    india->addItem(water);
+    taj->addItem(pungi);
+    egypt->addItem(camel);
+    pyramid->addItem(rosetta);
 
     std::cout << "Rooms created" << std::endl;
 }
@@ -106,6 +84,7 @@ Room* ZorkUL::getCurrentRoom() const {
 
 void ZorkUL::setCurrentRoom(Room* room) {
     currentRoom = room;
+    emit currentRoomChanged();
 }
 
 Item* ZorkUL::getCurrentItem() const {
@@ -124,7 +103,7 @@ void ZorkUL::printWelcome() {
 }
 
 void ZorkUL::printHelp() {
-    emit consoleOutput("Valid commands are: go north, go south, go east, go west, map, take, use, info, quit.");
+    emit consoleOutput("Valid commands are: go north, go south, go east, go west, map, take, info, quit.");
 }
 
 void ZorkUL::goRoom(const std::string& direction) {
@@ -132,32 +111,58 @@ void ZorkUL::goRoom(const std::string& direction) {
     if (nextRoom == nullptr) {
         emit consoleOutput("You can't go that way.");
     } else {
-        currentRoom = nextRoom;
-        emit consoleOutput(QString::fromStdString(currentRoom->longDescription()));
+        // Check item requirements for specific rooms
+        if ((nextRoom->shortDescription() == "Christ the Redeemer" && !hasItem("Hiking Boots")) ||
+            (nextRoom->shortDescription() == "Colosseum" && !hasItem("Car")) ||
+            (nextRoom->shortDescription() == "Pyramid of Giza" && !hasItem("Camel")) ||
+            (nextRoom->shortDescription() == "Great Wall of China" && !hasItem("Compass")) ||
+            (nextRoom->shortDescription() == "Taj Mahal" && !hasItem("Bottle of Water"))) {
+            emit consoleOutput("You need a specific item to enter this room.");
+        } else {
+            setCurrentRoom(nextRoom);
+            // Only emit the room description once
+            emit consoleOutput(QString::fromStdString(currentRoom->longDescription()));
+        }
     }
 }
 
 void ZorkUL::displayMap() {
-    emit consoleOutput("      [Brazil] <--------> [Ireland]");
-    emit consoleOutput("         |                                  |");
-    emit consoleOutput("[Christ the Redeemer]     [Italy] <--------> [Colosseum]                [Great Wall of China]");
-    emit consoleOutput("                                            |                                                                           |");
-    emit consoleOutput("      [Egypt]     <-------->  [India]  <----------------------------------->      [China]");
-    emit consoleOutput("        |                                   |");
-    emit consoleOutput("    [Pyramids]                 [Taj Mahal]");
+    QString map =
+        "room = World Map\n"
+        "      [Brazil] <--------> [Ireland]\n"
+        "         |                                  |\n"
+        "[Christ the Redeemer]     [Italy] <--------> [Colosseum]                [Great Wall of China]\n"
+        "                                            |                                                                           |\n"
+        "      [Egypt]     <-------->  [India]  <----------------------------------->      [China]\n"
+        "        |                                   |\n"
+        "    [Pyramids]                 [Taj Mahal]\n"
+        "exits =  north  east  south  west";
+    emit consoleOutput(map);
 }
 
 void ZorkUL::takeItem() {
     if (currentRoom->getHasItem()) {
         Item* item = currentRoom->getItem();
         currentRoom->setHasItem(false);
-        emit consoleOutput("You have taken the " + QString::fromStdString(item->getShortDescription()) + ".");
+        QString message = "You have taken the " + QString::fromStdString(item->getShortDescription()) + ".";
+        emit consoleOutput(message);
+        addItemToInventory(item);
         setCurrentItem(item);
+        emit currentRoomChanged(); // Emit signal to update the UI
     } else {
         emit consoleOutput("There is nothing to take.");
     }
 }
 
-void ZorkUL::useItem() {
-    // Implement item usage logic
+bool ZorkUL::hasItem(const std::string& itemName) {
+    for (Item* item : inventory) {
+        if (item->getShortDescription() == itemName) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void ZorkUL::addItemToInventory(Item* item) {
+    inventory.push_back(item);
 }

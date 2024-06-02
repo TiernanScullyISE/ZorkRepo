@@ -19,12 +19,10 @@ public:
     void setExits(Room *north, Room *east, Room *south, Room *west);
     string shortDescription();
     string longDescription();
+    string displayItem();
     string exitString();
     Room* nextRoom(string direction);
     void addItem(Item *inItem);
-    string displayItem();
-    int numberOfItems();
-    int isItemInRoom(string inString);
     bool getHasItem();
     Item* getItem();
     void setHasItem(bool hasItem);

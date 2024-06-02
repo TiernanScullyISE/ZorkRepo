@@ -54,24 +54,6 @@ string Room::displayItem() {
     return tempString;
 }
 
-int Room::numberOfItems() {
-    return itemsInRoom.size();
-}
-
-int Room::isItemInRoom(string inString) {
-    int sizeItems = itemsInRoom.size();
-    if (sizeItems < 1) {
-        return -1;
-    } else {
-        for (int i = 0; i < sizeItems; i++) {
-            if (inString.compare(itemsInRoom[i].getShortDescription()) == 0) {
-                return i;
-            }
-        }
-    }
-    return -1;
-}
-
 bool Room::getHasItem() {
     return !itemsInRoom.empty();
 }

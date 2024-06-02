@@ -151,10 +151,10 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 5: _t->onButtonEastClicked(); break;
         case 6: _t->onButtonMapClicked(); break;
         case 7: _t->onButtonTakeClicked(); break;
-        case 8: _t->onButtonUseClicked(); break;
-        case 9: _t->onButtonInfoClicked(); break;
-        case 10: _t->onButtonQuitClicked(); break;
-        default: ;
+
+        case 8: _t->onButtonInfoClicked(); break;
+        case 9: _t->onButtonQuitClicked(); break;
+        default: break;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
         int *result = reinterpret_cast<int *>(_a[0]);

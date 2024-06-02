@@ -33,7 +33,6 @@ public:
     QPushButton *east;
     QPushButton *map;
     QPushButton *take;
-    QPushButton *use;
     QPushButton *info;
     QPushButton *quit;
     QMenuBar *menubar;
@@ -70,15 +69,12 @@ public:
         take = new QPushButton(centralwidget);
         take->setObjectName("take");
         take->setGeometry(QRect(110, 270, 80, 18));
-        use = new QPushButton(centralwidget);
-        use->setObjectName("use");
-        use->setGeometry(QRect(200, 270, 80, 18));
         info = new QPushButton(centralwidget);
         info->setObjectName("info");
-        info->setGeometry(QRect(290, 270, 80, 18));
+        info->setGeometry(QRect(200, 270, 80, 18));
         quit = new QPushButton(centralwidget);
         quit->setObjectName("quit");
-        quit->setGeometry(QRect(380, 270, 80, 18));
+        quit->setGeometry(QRect(420, 270, 80, 18));
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
@@ -102,7 +98,6 @@ public:
         east->setText(QCoreApplication::translate("MainWindow", "East", nullptr));
         map->setText(QCoreApplication::translate("MainWindow", "Map", nullptr));
         take->setText(QCoreApplication::translate("MainWindow", "Take", nullptr));
-        use->setText(QCoreApplication::translate("MainWindow", "Use", nullptr));
         info->setText(QCoreApplication::translate("MainWindow", "Info", nullptr));
         quit->setText(QCoreApplication::translate("MainWindow", "Quit", nullptr));
     } // retranslateUi

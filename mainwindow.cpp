@@ -9,10 +9,10 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     setUI();
-    connect(this, &MainWindow::currentRoomChanged, this, &MainWindow::updateRoomDescription);
-    connect(this, &MainWindow::currentRoomChanged, this, &MainWindow::updateBackground);
-    connect(this, &MainWindow::currentRoomChanged, this, &MainWindow::itemNotify);
-    connect(this, &MainWindow::currentRoomChanged, this, &MainWindow::takeItem);
+    connect(&zorkUL, &ZorkUL::consoleOutput, this, &MainWindow::setConsoleText);
+    connect(&zorkUL, &ZorkUL::currentRoomChanged, this, &MainWindow::updateRoomDescription);
+    connect(&zorkUL, &ZorkUL::currentRoomChanged, this, &MainWindow::updateBackground);
+    connect(&zorkUL, &ZorkUL::currentRoomChanged, this, &MainWindow::itemNotify);
 
     updateRoomDescription();
     updateBackground();
@@ -36,22 +36,18 @@ void MainWindow::setConsoleText(QString text)
 
 void MainWindow::onButtonNorthClicked() {
     zorkUL.goRoom("north");
-    emit currentRoomChanged();
 }
 
 void MainWindow::onButtonSouthClicked() {
     zorkUL.goRoom("south");
-    emit currentRoomChanged();
 }
 
 void MainWindow::onButtonWestClicked() {
     zorkUL.goRoom("west");
-    emit currentRoomChanged();
 }
 
 void MainWindow::onButtonEastClicked() {
     zorkUL.goRoom("east");
-    emit currentRoomChanged();
 }
 
 void MainWindow::onButtonMapClicked() {
@@ -60,10 +56,6 @@ void MainWindow::onButtonMapClicked() {
 
 void MainWindow::onButtonTakeClicked() {
     zorkUL.takeItem();
-}
-
-void MainWindow::onButtonUseClicked() {
-    zorkUL.useItem();
 }
 
 void MainWindow::onButtonInfoClicked() {
@@ -91,10 +83,6 @@ void MainWindow::itemNotify() {
     }
 }
 
-void MainWindow::takeItem() {
-    // Placeholder for take item logic if needed
-}
-
 void MainWindow::setUI() {
     connect(ui->map, &QPushButton::clicked, this, &MainWindow::onButtonMapClicked);
     connect(ui->north, &QPushButton::clicked, this, &MainWindow::onButtonNorthClicked);
@@ -102,7 +90,6 @@ void MainWindow::setUI() {
     connect(ui->west, &QPushButton::clicked, this, &MainWindow::onButtonWestClicked);
     connect(ui->east, &QPushButton::clicked, this, &MainWindow::onButtonEastClicked);
     connect(ui->take, &QPushButton::clicked, this, &MainWindow::onButtonTakeClicked);
-    connect(ui->use, &QPushButton::clicked, this, &MainWindow::onButtonUseClicked);
     connect(ui->info, &QPushButton::clicked, this, &MainWindow::onButtonInfoClicked);
     connect(ui->quit, &QPushButton::clicked, this, &MainWindow::onButtonQuitClicked);
 
@@ -113,7 +100,6 @@ void MainWindow::setUI() {
     ui->east->setStyleSheet(arrowStyleSheet);
     ui->map->setStyleSheet(arrowStyleSheet);
     ui->take->setStyleSheet(arrowStyleSheet);
-    ui->use->setStyleSheet(arrowStyleSheet);
     ui->info->setStyleSheet(arrowStyleSheet);
     ui->quit->setStyleSheet(arrowStyleSheet);
 

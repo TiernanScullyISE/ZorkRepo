@@ -112,23 +112,10 @@
      <string>Take</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="use">
-    <property name="geometry">
-     <rect>
-      <x>200</x>
-      <y>270</y>
-      <width>80</width>
-      <height>18</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Use</string>
-    </property>
-   </widget>
    <widget class="QPushButton" name="info">
     <property name="geometry">
      <rect>
-      <x>290</x>
+      <x>200</x>
       <y>270</y>
       <width>80</width>
       <height>18</height>
@@ -141,7 +128,7 @@
    <widget class="QPushButton" name="quit">
     <property name="geometry">
      <rect>
-      <x>380</x>
+      <x>420</x>
       <y>270</y>
       <width>80</width>
       <height>18</height>
