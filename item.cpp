@@ -1,13 +1,7 @@
-#include "item.h"
+#include "Item.h"
 
-Item::Item(string inDescription) {
-    description = inDescription;
-}
+Item::Item(std::string description) : description(description) {}
 
-string Item::getShortDescription() {
+std::string Item::getShortDescription() {
     return description;
-}
-
-string Item::getLongDescription() {
-    return " item(s), " + description + ".\n";
 }

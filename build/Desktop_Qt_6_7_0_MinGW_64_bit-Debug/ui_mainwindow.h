@@ -11,7 +11,7 @@
 
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
-#include <QtWidgets/QLineEdit>
+#include <QtWidgets/QLabel>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenuBar>
 #include <QtWidgets/QPushButton>
@@ -25,7 +25,6 @@ class Ui_MainWindow
 {
 public:
     QWidget *centralwidget;
-    QLineEdit *lineEdit;
     QTextEdit *textEdit;
     QPushButton *north;
     QPushButton *south;
@@ -33,8 +32,9 @@ public:
     QPushButton *east;
     QPushButton *map;
     QPushButton *take;
-    QPushButton *info;
+    QPushButton *craft;
     QPushButton *quit;
+    QLabel *roomImage;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -45,40 +45,42 @@ public:
         MainWindow->resize(1920, 1080);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
-        lineEdit = new QLineEdit(centralwidget);
-        lineEdit->setObjectName("lineEdit");
-        lineEdit->setGeometry(QRect(10, 10, 751, 28));
         textEdit = new QTextEdit(centralwidget);
         textEdit->setObjectName("textEdit");
-        textEdit->setGeometry(QRect(10, 50, 751, 141));
+        textEdit->setGeometry(QRect(10, 10, 491, 441));
         north = new QPushButton(centralwidget);
         north->setObjectName("north");
-        north->setGeometry(QRect(110, 210, 80, 18));
+        north->setGeometry(QRect(100, 470, 80, 18));
         south = new QPushButton(centralwidget);
         south->setObjectName("south");
-        south->setGeometry(QRect(110, 230, 80, 18));
+        south->setGeometry(QRect(100, 490, 80, 18));
         west = new QPushButton(centralwidget);
         west->setObjectName("west");
-        west->setGeometry(QRect(20, 230, 80, 18));
+        west->setGeometry(QRect(10, 490, 80, 18));
         east = new QPushButton(centralwidget);
         east->setObjectName("east");
-        east->setGeometry(QRect(200, 230, 80, 18));
+        east->setGeometry(QRect(190, 490, 80, 18));
         map = new QPushButton(centralwidget);
         map->setObjectName("map");
-        map->setGeometry(QRect(20, 270, 80, 18));
+        map->setGeometry(QRect(10, 530, 80, 18));
         take = new QPushButton(centralwidget);
         take->setObjectName("take");
-        take->setGeometry(QRect(110, 270, 80, 18));
-        info = new QPushButton(centralwidget);
-        info->setObjectName("info");
-        info->setGeometry(QRect(200, 270, 80, 18));
+        take->setGeometry(QRect(100, 530, 80, 18));
+        craft = new QPushButton(centralwidget);
+        craft->setObjectName("craft");
+        craft->setGeometry(QRect(190, 530, 80, 18));
         quit = new QPushButton(centralwidget);
         quit->setObjectName("quit");
-        quit->setGeometry(QRect(420, 270, 80, 18));
+        quit->setGeometry(QRect(410, 530, 80, 18));
+        roomImage = new QLabel(centralwidget);
+        roomImage->setObjectName("roomImage");
+        roomImage->setGeometry(QRect(520, 10, 741, 531));
+        roomImage->setPixmap(QPixmap(QString::fromUtf8(":/images/ireland.webp")));
+        roomImage->setScaledContents(true);
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
-        menubar->setGeometry(QRect(0, 0, 1920, 17));
+        menubar->setGeometry(QRect(0, 0, 1920, 25));
         MainWindow->setMenuBar(menubar);
         statusbar = new QStatusBar(MainWindow);
         statusbar->setObjectName("statusbar");
@@ -98,8 +100,9 @@ public:
         east->setText(QCoreApplication::translate("MainWindow", "East", nullptr));
         map->setText(QCoreApplication::translate("MainWindow", "Map", nullptr));
         take->setText(QCoreApplication::translate("MainWindow", "Take", nullptr));
-        info->setText(QCoreApplication::translate("MainWindow", "Info", nullptr));
+        craft->setText(QCoreApplication::translate("MainWindow", "Craft", nullptr));
         quit->setText(QCoreApplication::translate("MainWindow", "Quit", nullptr));
+        roomImage->setText(QString());
     } // retranslateUi
 
 };

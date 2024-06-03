@@ -9,7 +9,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     setUI();
-    connect(&zorkUL, &ZorkUL::consoleOutput, this, &MainWindow::setConsoleText);
+    connect(&zorkUL, &ZorkUL::consoleOutput, this, &MainWindow::appendToConsole);
     connect(&zorkUL, &ZorkUL::currentRoomChanged, this, &MainWindow::updateRoomDescription);
     connect(&zorkUL, &ZorkUL::currentRoomChanged, this, &MainWindow::updateBackground);
     connect(&zorkUL, &ZorkUL::currentRoomChanged, this, &MainWindow::itemNotify);
@@ -31,7 +31,7 @@ void MainWindow::appendToConsole(const QString &text)
 
 void MainWindow::setConsoleText(QString text)
 {
-    appendToConsole(text);
+    ui->textEdit->setText(text); // Define this function to update the console text directly
 }
 
 void MainWindow::onButtonNorthClicked() {
@@ -58,8 +58,8 @@ void MainWindow::onButtonTakeClicked() {
     zorkUL.takeItem();
 }
 
-void MainWindow::onButtonInfoClicked() {
-    zorkUL.printHelp();
+void MainWindow::onButtonCraftClicked() {
+    zorkUL.craftItem(); // Call the new crafting function
 }
 
 void MainWindow::onButtonQuitClicked() {
@@ -90,7 +90,7 @@ void MainWindow::setUI() {
     connect(ui->west, &QPushButton::clicked, this, &MainWindow::onButtonWestClicked);
     connect(ui->east, &QPushButton::clicked, this, &MainWindow::onButtonEastClicked);
     connect(ui->take, &QPushButton::clicked, this, &MainWindow::onButtonTakeClicked);
-    connect(ui->info, &QPushButton::clicked, this, &MainWindow::onButtonInfoClicked);
+    connect(ui->craft, &QPushButton::clicked, this, &MainWindow::onButtonCraftClicked); // Connect the craft button
     connect(ui->quit, &QPushButton::clicked, this, &MainWindow::onButtonQuitClicked);
 
     QString arrowStyleSheet = "QPushButton { background-color: black; color: white; font-family: Bell MT; font-size: 10pt; font-weight: bold; }";
@@ -100,7 +100,7 @@ void MainWindow::setUI() {
     ui->east->setStyleSheet(arrowStyleSheet);
     ui->map->setStyleSheet(arrowStyleSheet);
     ui->take->setStyleSheet(arrowStyleSheet);
-    ui->info->setStyleSheet(arrowStyleSheet);
+    ui->craft->setStyleSheet(arrowStyleSheet); // Style the craft button
     ui->quit->setStyleSheet(arrowStyleSheet);
 
     ui->take->hide();

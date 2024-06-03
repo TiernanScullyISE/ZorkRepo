@@ -1,31 +1,30 @@
 #ifndef ROOM_H_
 #define ROOM_H_
 
+#include <map>
 #include <string>
 #include <vector>
-#include <map>
 #include "Item.h"
-
-using namespace std;
 
 class Room {
 private:
-    string description;
-    map<string, Room*> exits;
-    vector<Item> itemsInRoom;
+    std::string description;
+    std::map<std::string, Room*> exits;
+    std::vector<Item*> items;
+    bool hasItem;
 
 public:
-    Room(string description);
-    void setExits(Room *north, Room *east, Room *south, Room *west);
-    string shortDescription();
-    string longDescription();
-    string displayItem();
-    string exitString();
-    Room* nextRoom(string direction);
-    void addItem(Item *inItem);
-    bool getHasItem();
+    Room(std::string description);
+    void setExits(Room* north, Room* east, Room* south, Room* west);
+    std::string shortDescription();
+    std::string longDescription();
+    Room* nextRoom(std::string direction);
+    void addItem(Item* item);
+    std::string displayItem();
+    bool getHasItem() const;
     Item* getItem();
     void setHasItem(bool hasItem);
+    std::string exitString(); // Add this line
 };
 
 #endif /* ROOM_H_ */

@@ -14,31 +14,21 @@
    <string>MainWindow</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QLineEdit" name="lineEdit">
-    <property name="geometry">
-     <rect>
-      <x>10</x>
-      <y>10</y>
-      <width>751</width>
-      <height>28</height>
-     </rect>
-    </property>
-   </widget>
    <widget class="QTextEdit" name="textEdit">
     <property name="geometry">
      <rect>
       <x>10</x>
-      <y>50</y>
-      <width>751</width>
-      <height>141</height>
+      <y>10</y>
+      <width>491</width>
+      <height>441</height>
      </rect>
     </property>
    </widget>
    <widget class="QPushButton" name="north">
     <property name="geometry">
      <rect>
-      <x>110</x>
-      <y>210</y>
+      <x>100</x>
+      <y>470</y>
       <width>80</width>
       <height>18</height>
      </rect>
@@ -50,8 +40,8 @@
    <widget class="QPushButton" name="south">
     <property name="geometry">
      <rect>
-      <x>110</x>
-      <y>230</y>
+      <x>100</x>
+      <y>490</y>
       <width>80</width>
       <height>18</height>
      </rect>
@@ -63,8 +53,8 @@
    <widget class="QPushButton" name="west">
     <property name="geometry">
      <rect>
-      <x>20</x>
-      <y>230</y>
+      <x>10</x>
+      <y>490</y>
       <width>80</width>
       <height>18</height>
      </rect>
@@ -76,8 +66,8 @@
    <widget class="QPushButton" name="east">
     <property name="geometry">
      <rect>
-      <x>200</x>
-      <y>230</y>
+      <x>190</x>
+      <y>490</y>
       <width>80</width>
       <height>18</height>
      </rect>
@@ -89,8 +79,8 @@
    <widget class="QPushButton" name="map">
     <property name="geometry">
      <rect>
-      <x>20</x>
-      <y>270</y>
+      <x>10</x>
+      <y>530</y>
       <width>80</width>
       <height>18</height>
      </rect>
@@ -102,8 +92,8 @@
    <widget class="QPushButton" name="take">
     <property name="geometry">
      <rect>
-      <x>110</x>
-      <y>270</y>
+      <x>100</x>
+      <y>530</y>
       <width>80</width>
       <height>18</height>
      </rect>
@@ -112,30 +102,49 @@
      <string>Take</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="info">
+   <widget class="QPushButton" name="craft">
     <property name="geometry">
      <rect>
-      <x>200</x>
-      <y>270</y>
+      <x>190</x>
+      <y>530</y>
       <width>80</width>
       <height>18</height>
      </rect>
     </property>
     <property name="text">
-     <string>Info</string>
+     <string>Craft</string>
     </property>
    </widget>
    <widget class="QPushButton" name="quit">
     <property name="geometry">
      <rect>
-      <x>420</x>
-      <y>270</y>
+      <x>410</x>
+      <y>530</y>
       <width>80</width>
       <height>18</height>
      </rect>
     </property>
     <property name="text">
      <string>Quit</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="roomImage">
+    <property name="geometry">
+     <rect>
+      <x>520</x>
+      <y>10</y>
+      <width>741</width>
+      <height>531</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="pixmap">
+     <pixmap resource="resources.qrc">:/images/ireland.webp</pixmap>
+    </property>
+    <property name="scaledContents">
+     <bool>true</bool>
     </property>
    </widget>
   </widget>
@@ -145,12 +154,14 @@
      <x>0</x>
      <y>0</y>
      <width>1920</width>
-     <height>17</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
- <resources/>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
  <connections/>
 </ui>

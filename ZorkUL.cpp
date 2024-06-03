@@ -120,8 +120,6 @@ void ZorkUL::goRoom(const std::string& direction) {
             emit consoleOutput("You need a specific item to enter this room.");
         } else {
             setCurrentRoom(nextRoom);
-            // Only emit the room description once
-            emit consoleOutput(QString::fromStdString(currentRoom->longDescription()));
         }
     }
 }
@@ -152,6 +150,18 @@ void ZorkUL::takeItem() {
     } else {
         emit consoleOutput("There is nothing to take.");
     }
+}
+
+void ZorkUL::craftItem() {
+    // Check if the player has collected all the items
+    std::vector<std::string> requiredItems = {"Boat", "Hiking Boots", "Holy Grail", "Compass", "Genghis Khan's Ashes", "Car", "Gladiator Helmet", "Bottle of Water", "Pungi", "Camel", "Rosetta Stone"};
+    for (const std::string& itemName : requiredItems) {
+        if (!hasItem(itemName)) {
+            emit consoleOutput("You need to find all the items to craft the Infinity Gauntlet.");
+            return;
+        }
+    }
+    emit consoleOutput("Congratulations! You have crafted the Infinity Gauntlet and won the game!");
 }
 
 bool ZorkUL::hasItem(const std::string& itemName) {

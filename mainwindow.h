@@ -15,32 +15,29 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
-    void appendToConsole(const QString &text);
 
 public slots:
-    void setConsoleText(QString text);
+    void appendToConsole(const QString &text);
+    void setConsoleText(QString text); // Ensure this is declared here
+
+private slots:
     void onButtonNorthClicked();
     void onButtonSouthClicked();
     void onButtonWestClicked();
     void onButtonEastClicked();
     void onButtonMapClicked();
     void onButtonTakeClicked();
-    void onButtonUseClicked();
-    void onButtonInfoClicked();
+    void onButtonCraftClicked(); // New slot for the craft button
     void onButtonQuitClicked();
-
-signals:
-    void currentRoomChanged();
-
-private:
-    Ui::MainWindow *ui;
-    ZorkUL zorkUL; // Create ZorkUL instance
-
-    void setUI();
     void updateRoomDescription();
     void updateBackground();
     void itemNotify();
-    void takeItem();
+
+private:
+    Ui::MainWindow *ui;
+    ZorkUL zorkUL;
+
+    void setUI();
 };
 
 #endif // MAINWINDOW_H

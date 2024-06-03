@@ -2,18 +2,14 @@
 #define ITEM_H_
 
 #include <string>
-#include <iostream>
-
-using namespace std;
 
 class Item {
 private:
-    string description;
+    std::string description;
 
 public:
-    Item(string description);
-    string getShortDescription();
-    string getLongDescription();
+    Item(std::string description);
+    std::string getShortDescription();
 };
 
 #endif /* ITEM_H_ */

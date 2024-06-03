@@ -33,12 +33,13 @@ public:
     void goRoom(const std::string& direction);
     void displayMap();
     void takeItem();
+    void craftItem(); // New crafting function
     bool hasItem(const std::string& itemName);
     void addItemToInventory(Item* item);
 
 signals:
     void consoleOutput(const QString &text);
-    void currentRoomChanged(); // Add this signal
+    void currentRoomChanged();
 };
 
 #endif /* ZORKUL_H_ */
