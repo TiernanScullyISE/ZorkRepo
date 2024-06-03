@@ -1,0 +1,16 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+	<qresource prefix="/">
+    	<file>images/brazil.webp</file>
+    	<file>images/china.webp</file>
+    	<file>images/christ.webp</file>
+    	<file>images/colosseum.webp</file>
+    	<file>images/egypt.webp</file>
+    	<file>images/india.webp</file>
+    	<file>images/ireland.webp</file>
+    	<file>images/italy.webp</file>
+    	<file>images/pyramid.webp</file>
+    	<file>images/taj.webp</file>
+    	<file>images/wall.webp</file>
+	</qresource>
+</RCC>
