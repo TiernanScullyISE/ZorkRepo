@@ -6,6 +6,10 @@ std::string Item::getDescription() const {
     return description;
 }
 
-std::string Item::getShortDescription() {
+std::string Item::getShortDescription() const {
     return description;
+}
+
+std::string Item::interact() const {
+    return "You interact with the " + description;
 }

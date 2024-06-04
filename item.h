@@ -2,16 +2,18 @@
 #define ITEM_H_
 
 #include "GameObject.h"
+#include "Interactable.h"
 #include <string>
 
-class Item : public GameObject { // Inheritance - Item class inherits from GameObject
+class Item : public GameObject, public Interactable { // Multiple inheritance - inherits from GameObject and Interactable
 protected:
-    std::string description; // Protected member - accessible in derived classes
+    std::string description; // protected - allows derived classes to access
 
 public:
     Item(std::string description);
     std::string getDescription() const override; // Virtual function override - provides specific implementation
-    virtual std::string getShortDescription();
+    std::string getShortDescription() const;
+    std::string interact() const override; // Implements Interactable's pure virtual function
 };
 
 #endif /* ITEM_H_ */

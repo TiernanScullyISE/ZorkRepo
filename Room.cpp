@@ -71,10 +71,14 @@ void Room::setHasItem(bool hasItem) {
     this->hasItem = hasItem;
 }
 
-std::string Room::exitString() {
+std::string Room::exitString() const {
     std::string returnString = "exits = ";
     for (const auto& exit : exits) {
         returnString += exit.first + " ";
     }
     return returnString + "\n";
+}
+
+std::string Room::interact() const {
+    return "You are in " + description;
 }

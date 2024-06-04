@@ -18,6 +18,7 @@ SOURCES += \
 
 HEADERS += \
     GameObject.h \
+    Interactable.h \
     Room.h \
     ZorkUL.h \
     infinitygauntlet.h \

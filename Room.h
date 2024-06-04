@@ -2,12 +2,13 @@
 #define ROOM_H_
 
 #include "GameObject.h"
+#include "Interactable.h"
 #include "Item.h"
 #include <map>
 #include <string>
 #include <vector>
 
-class Room : public GameObject { // Inheritance - Room class inherits from GameObject
+class Room : public GameObject, public Interactable { // Multiple inheritance - inherits from GameObject and Interactable
 private:
     std::string description;
     std::map<std::string, Room*> exits;
@@ -26,7 +27,8 @@ public:
     bool getHasItem() const;
     Item* getItem();
     void setHasItem(bool hasItem);
-    std::string exitString(); // Add this line
+    std::string exitString() const; // Declare exitString function
+    std::string interact() const override; // Implements Interactable's pure virtual function
 };
 
 #endif /* ROOM_H_ */
