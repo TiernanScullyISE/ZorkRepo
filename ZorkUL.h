@@ -6,6 +6,8 @@
 #include <string>
 #include "Room.h"
 #include "Item.h"
+#include "InfinityGauntlet.h"
+#include "Inventory.h" // Include the Inventory template
 
 class MainWindow;
 
@@ -17,8 +19,7 @@ private:
     Room *currentRoom;
     Item *currentItem;
     std::vector<Room*> rooms;
-    std::vector<Item*> items;
-    std::vector<Item*> inventory;
+    Inventory<Item> inventory; // Template class - manages inventory items
 
 public:
     ZorkUL(MainWindow *mw);
@@ -33,7 +34,7 @@ public:
     void goRoom(const std::string& direction);
     void displayMap();
     void takeItem();
-    void craftItem(); // New crafting function
+    void craftItem();
     bool hasItem(const std::string& itemName);
     void addItemToInventory(Item* item);
 

@@ -2,24 +2,17 @@
 #include "mainwindow.h"
 #include <iostream>
 
-ZorkUL::ZorkUL(MainWindow *mw) : mainWindow(mw), currentRoom(nullptr) {
-    std::cout << "ZorkUL constructed" << std::endl;
+ZorkUL::ZorkUL(MainWindow *mw) : mainWindow(mw), currentRoom(nullptr) { // constructor
     createRooms();
-    printWelcome();
 }
 
-ZorkUL::~ZorkUL() {
+ZorkUL::~ZorkUL() { // destructor
     for (auto room : rooms) {
         delete room;
-    }
-    for (auto item : items) {
-        delete item;
     }
 }
 
 void ZorkUL::createRooms() {
-    std::cout << "Creating rooms..." << std::endl;
-
     Room *ireland, *brazil, *christ, *china, *wall, *italy, *colosseum, *india, *taj, *egypt, *pyramid;
     Item *boat, *boots, *grail, *compass, *khan, *car, *helmet, *water, *pungi, *camel, *rosetta;
 
@@ -61,7 +54,6 @@ void ZorkUL::createRooms() {
 
     currentRoom = ireland;
     rooms = {ireland, brazil, christ, china, wall, italy, colosseum, india, taj, egypt, pyramid};
-    items = {boat, boots, grail, compass, khan, car, helmet, water, pungi, camel, rosetta};
 
     ireland->addItem(boat);
     brazil->addItem(boots);
@@ -74,15 +66,13 @@ void ZorkUL::createRooms() {
     taj->addItem(pungi);
     egypt->addItem(camel);
     pyramid->addItem(rosetta);
-
-    std::cout << "Rooms created" << std::endl;
 }
 
-Room* ZorkUL::getCurrentRoom() const {
+Room* ZorkUL::getCurrentRoom() const { // const function
     return currentRoom;
 }
 
-void ZorkUL::setCurrentRoom(Room* room) {
+void ZorkUL::setCurrentRoom(Room* room) { // use of references
     currentRoom = room;
     emit currentRoomChanged();
 }
@@ -95,23 +85,11 @@ void ZorkUL::setCurrentItem(Item* item) {
     currentItem = item;
 }
 
-void ZorkUL::printWelcome() {
-    std::cout << "printWelcome called" << std::endl;
-    emit consoleOutput("Welcome to ZorkUL!");
-    emit consoleOutput("Type 'info' for help.");
-    emit consoleOutput(QString::fromStdString(currentRoom->longDescription()));
-}
-
-void ZorkUL::printHelp() {
-    emit consoleOutput("Valid commands are: go north, go south, go east, go west, map, take, info, quit.");
-}
-
 void ZorkUL::goRoom(const std::string& direction) {
     Room* nextRoom = currentRoom->nextRoom(direction);
     if (nextRoom == nullptr) {
         emit consoleOutput("You can't go that way.");
     } else {
-        // Check item requirements for specific rooms
         if ((nextRoom->shortDescription() == "Christ the Redeemer" && !hasItem("Hiking Boots")) ||
             (nextRoom->shortDescription() == "Colosseum" && !hasItem("Car")) ||
             (nextRoom->shortDescription() == "Pyramid of Giza" && !hasItem("Camel")) ||
@@ -144,35 +122,31 @@ void ZorkUL::takeItem() {
         currentRoom->setHasItem(false);
         QString message = "You have taken the " + QString::fromStdString(item->getShortDescription()) + ".";
         emit consoleOutput(message);
-        addItemToInventory(item);
+        inventory.addItem(item); // use the template class Inventory
         setCurrentItem(item);
-        emit currentRoomChanged(); // Emit signal to update the UI
+        emit currentRoomChanged();
     } else {
         emit consoleOutput("There is nothing to take.");
     }
 }
 
 void ZorkUL::craftItem() {
-    // Check if the player has collected all the items
     std::vector<std::string> requiredItems = {"Boat", "Hiking Boots", "Holy Grail", "Compass", "Genghis Khan's Ashes", "Car", "Gladiator Helmet", "Bottle of Water", "Pungi", "Camel", "Rosetta Stone"};
     for (const std::string& itemName : requiredItems) {
-        if (!hasItem(itemName)) {
+        if (!inventory.hasItem(itemName)) { // use the template class Inventory
             emit consoleOutput("You need to find all the items to craft the Infinity Gauntlet.");
             return;
         }
     }
+    Item* infinityGauntlet = new InfinityGauntlet(); // craft the Infinity Gauntlet
+    inventory.addItem(infinityGauntlet); // add it to the inventory using the template class Inventory
     emit consoleOutput("Congratulations! You have crafted the Infinity Gauntlet and won the game!");
 }
 
 bool ZorkUL::hasItem(const std::string& itemName) {
-    for (Item* item : inventory) {
-        if (item->getShortDescription() == itemName) {
-            return true;
-        }
-    }
-    return false;
+    return inventory.hasItem(itemName); // use the template class Inventory
 }
 
 void ZorkUL::addItemToInventory(Item* item) {
-    inventory.push_back(item);
+    inventory.addItem(item); // use the template class Inventory
 }

@@ -11,20 +11,25 @@ CONFIG += c++17
 SOURCES += \
     Room.cpp \
     ZorkUL.cpp \
+    infinitygauntlet.cpp \
     item.cpp \
     main.cpp \
     mainwindow.cpp
 
 HEADERS += \
+    GameObject.h \
     Room.h \
     ZorkUL.h \
+    infinitygauntlet.h \
+    inventory.h \
+    inventory.tpp \
     item.h \
     mainwindow.h
 
 FORMS += \
     mainwindow.ui
 
-RESOURCES += resources.qrc
+# RESOURCES += resources.qrc
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

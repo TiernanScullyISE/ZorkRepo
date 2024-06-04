@@ -3,11 +3,11 @@
 #include <iostream>
 
 MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
+    : QMainWindow(parent) // initializer list - initializes variables before the body of the constructor executes, improving performance
     , ui(new Ui::MainWindow)
     , zorkUL(this) // Pass `this` to ZorkUL constructor
 {
-    ui->setupUi(this);
+    ui->setupUi(this); // calls setupUi function to initialize user interface elements
     setUI();
     connect(&zorkUL, &ZorkUL::consoleOutput, this, &MainWindow::appendToConsole);
     connect(&zorkUL, &ZorkUL::currentRoomChanged, this, &MainWindow::updateRoomDescription);
@@ -19,18 +19,15 @@ MainWindow::MainWindow(QWidget *parent)
     itemNotify();
 }
 
-MainWindow::~MainWindow()
-{
+MainWindow::~MainWindow() { // destructor - cleans up resources when object is destroyed
     delete ui;
 }
 
-void MainWindow::appendToConsole(const QString &text)
-{
+void MainWindow::appendToConsole(const QString &text) {
     QMetaObject::invokeMethod(ui->textEdit, "append", Qt::QueuedConnection, Q_ARG(QString, text));
 }
 
-void MainWindow::setConsoleText(QString text)
-{
+void MainWindow::setConsoleText(QString text) {
     ui->textEdit->setText(text); // Define this function to update the console text directly
 }
 

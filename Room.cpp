@@ -25,6 +25,10 @@ std::string Room::longDescription() {
     return "room = " + description + ".\n" + displayItem() + exitString();
 }
 
+std::string Room::getDescription() const {
+    return description;
+}
+
 Room* Room::nextRoom(std::string direction) {
     if (exits.find(direction) != exits.end()) {
         return exits[direction];
@@ -69,9 +73,8 @@ void Room::setHasItem(bool hasItem) {
 
 std::string Room::exitString() {
     std::string returnString = "exits = ";
-    for (const auto& exit : exits) { // Use a reference here
+    for (const auto& exit : exits) {
         returnString += exit.first + " ";
     }
     return returnString + "\n";
 }
-
