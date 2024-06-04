@@ -7,6 +7,8 @@
 #include <string>
 #include <iostream>
 
+class InfinityGauntlet; // Forward declaration
+
 class Item : public GameObject, public Interactable, public AbstractItem {
 protected:
     std::string description;
@@ -37,6 +39,8 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const Item& item);
 
     std::string getFullDescription() const override;
+
+    friend class InfinityGauntlet; // Declare InfinityGauntlet as a friend class
 };
 
 #define IS_IN_INVENTORY(item) ((item).inInventory ? "Yes" : "No")
