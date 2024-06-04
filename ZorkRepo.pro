@@ -18,6 +18,7 @@ SOURCES += \
     print_rules.cpp
 
 HEADERS += \
+    AbstractItem.h \
     GameObject.h \
     Interactable.h \
     InvalidDirectionException.h \

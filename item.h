@@ -3,10 +3,11 @@
 
 #include "GameObject.h"
 #include "Interactable.h"
+#include "AbstractItem.h"
 #include <string>
 #include <iostream>
 
-class Item : public GameObject, public Interactable { // Multiple inheritance - inherits from GameObject and Interactable
+class Item : public GameObject, public Interactable, public AbstractItem { // Multiple inheritance including AbstractItem
 protected:
     std::string description; // protected - allows derived classes to access
 
@@ -36,6 +37,9 @@ public:
     // Operator overloads
     bool operator==(const Item& other) const; // Equality operator
     friend std::ostream& operator<<(std::ostream& os, const Item& item); // Output stream operator
+
+    // Implementation of pure virtual function from AbstractItem
+    std::string getFullDescription() const override;
 };
 
 #endif /* ITEM_H_ */

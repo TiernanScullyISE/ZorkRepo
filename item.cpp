@@ -96,3 +96,7 @@ std::ostream& operator<<(std::ostream& os, const Item& item) {
     }
     return os;
 }
+
+std::string Item::getFullDescription() const {
+    return "Full Item Description: " + description;
+}
