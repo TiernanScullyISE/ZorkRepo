@@ -5,10 +5,33 @@ Item::Item(std::string description) : description(description), isItemName(true)
     itemData.itemName = new std::string(description);
 }
 
+Item::Item(const Item& other) : description(other.description), isItemName(other.isItemName) {
+    if (isItemName) {
+        itemData.itemName = new std::string(*other.itemData.itemName);
+    } else {
+        itemData.itemID = other.itemData.itemID;
+    }
+}
+
 Item::~Item() {
     if (isItemName) {
         delete itemData.itemName;
     }
+}
+
+Item& Item::operator=(const Item& other) {
+    if (this != &other) {
+        description = other.description;
+        isItemName = other.isItemName;
+
+        if (isItemName) {
+            delete itemData.itemName; // Clean up existing itemName if necessary
+            itemData.itemName = new std::string(*other.itemData.itemName);
+        } else {
+            itemData.itemID = other.itemData.itemID;
+        }
+    }
+    return *this;
 }
 
 std::string Item::getDescription() const {
@@ -53,4 +76,23 @@ int Item::getItemID() const {
         return itemData.itemID;
     }
     return -1; // Indicates no ID is set
+}
+
+bool Item::operator==(const Item& other) const {
+    if (isItemName && other.isItemName) {
+        return *itemData.itemName == *other.itemData.itemName;
+    } else if (!isItemName && !other.isItemName) {
+        return itemData.itemID == other.itemData.itemID;
+    }
+    return false;
+}
+
+std::ostream& operator<<(std::ostream& os, const Item& item) {
+    os << "Item Description: " << item.getDescription() << "\n";
+    if (item.isItemName) {
+        os << "Item Name: " << *item.itemData.itemName << "\n";
+    } else {
+        os << "Item ID: " << item.itemData.itemID << "\n";
+    }
+    return os;
 }

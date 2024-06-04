@@ -4,6 +4,7 @@
 #include "GameObject.h"
 #include "Interactable.h"
 #include <string>
+#include <iostream>
 
 class Item : public GameObject, public Interactable { // Multiple inheritance - inherits from GameObject and Interactable
 protected:
@@ -18,7 +19,10 @@ protected:
 
 public:
     Item(std::string description);
+    Item(const Item& other); // Copy constructor
     ~Item(); // Destructor to handle union's string cleanup
+    Item& operator=(const Item& other); // Assignment operator
+
     std::string getDescription() const override; // Virtual function override - provides specific implementation
     std::string getShortDescription() const;
     std::string interact() const override; // Implements Interactable's pure virtual function
@@ -28,6 +32,10 @@ public:
     void setItemID(int id);
     std::string getItemName() const;
     int getItemID() const;
+
+    // Operator overloads
+    bool operator==(const Item& other) const; // Equality operator
+    friend std::ostream& operator<<(std::ostream& os, const Item& item); // Output stream operator
 };
 
 #endif /* ITEM_H_ */
