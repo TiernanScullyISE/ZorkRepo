@@ -1,17 +1,12 @@
 #include "Item.h"
-#include <iostream>
 
-Item::Item(std::string description) : description(description), isItemName(true) {
-    itemData.itemName = new std::string(description);
+Item::Item(std::string description) : description(description), isItemName(false) {
+    flags.inInventory = 0;
 }
 
-Item::Item(const Item& other, bool deepCopy) : description(other.description), isItemName(other.isItemName) {
-    if (isItemName) {
-        if (deepCopy) {
-            itemData.itemName = new std::string(*other.itemData.itemName); // Deep copy
-        } else {
-            itemData.itemName = other.itemData.itemName; // Shallow copy
-        }
+Item::Item(const Item& other, bool deepCopy) : description(other.description), isItemName(other.isItemName), flags(other.flags) {
+    if (deepCopy && other.isItemName) {
+        itemData.itemName = new std::string(*other.itemData.itemName);
     } else {
         itemData.itemID = other.itemData.itemID;
     }
@@ -27,9 +22,10 @@ Item& Item::operator=(const Item& other) {
     if (this != &other) {
         description = other.description;
         isItemName = other.isItemName;
+        flags = other.flags;
 
         if (isItemName) {
-            delete itemData.itemName; // Clean up existing itemName if necessary
+            delete itemData.itemName;
             itemData.itemName = new std::string(*other.itemData.itemName);
         } else {
             itemData.itemID = other.itemData.itemID;
@@ -43,7 +39,7 @@ std::string Item::getDescription() const {
 }
 
 std::string Item::getShortDescription() const {
-    return description;
+    return description; // Return the full description instead of truncating it
 }
 
 std::string Item::interact() const {
@@ -51,20 +47,19 @@ std::string Item::interact() const {
 }
 
 void Item::setItemName(const std::string& name) {
-    if (!isItemName) {
-        isItemName = true;
-    } else {
+    if (isItemName) {
         delete itemData.itemName;
     }
     itemData.itemName = new std::string(name);
+    isItemName = true;
 }
 
 void Item::setItemID(int id) {
     if (isItemName) {
         delete itemData.itemName;
-        isItemName = false;
     }
     itemData.itemID = id;
+    isItemName = false;
 }
 
 std::string Item::getItemName() const {
@@ -78,28 +73,35 @@ int Item::getItemID() const {
     if (!isItemName) {
         return itemData.itemID;
     }
-    return -1; // Indicates no ID is set
+    return -1; // Or some other default/error value
+}
+
+void Item::setInInventory(bool inInventory) {
+    flags.inInventory = inInventory ? 1 : 0;
+}
+
+bool Item::isInInventory() const {
+    return flags.inInventory;
 }
 
 bool Item::operator==(const Item& other) const {
-    if (isItemName && other.isItemName) {
-        return *itemData.itemName == *other.itemData.itemName;
-    } else if (!isItemName && !other.isItemName) {
-        return itemData.itemID == other.itemData.itemID;
-    }
-    return false;
+    return description == other.description && isItemName == other.isItemName &&
+           ((isItemName && *itemData.itemName == *other.itemData.itemName) ||
+            (!isItemName && itemData.itemID == other.itemData.itemID)) &&
+           flags.inInventory == other.flags.inInventory;
 }
 
 std::ostream& operator<<(std::ostream& os, const Item& item) {
-    os << "Item Description: " << item.getDescription() << "\n";
+    os << "Item description: " << item.description << ", ";
     if (item.isItemName) {
-        os << "Item Name: " << *item.itemData.itemName << "\n";
+        os << "Item name: " << *item.itemData.itemName;
     } else {
-        os << "Item ID: " << item.itemData.itemID << "\n";
+        os << "Item ID: " << item.itemData.itemID;
     }
+    os << ", In Inventory: " << item.isInInventory();
     return os;
 }
 
 std::string Item::getFullDescription() const {
-    return "Full Item Description: " + description;
+    return "Item: " + description + " (In Inventory: " + std::to_string(isInInventory()) + ")";
 }

@@ -17,6 +17,11 @@ protected:
     } itemData;
     bool isItemName;
 
+    struct ItemFlags {
+        unsigned int inInventory : 1;
+        unsigned int reserved : 7; // Reserved bits to make the total 8 bits (1 byte)
+    } flags;
+
 public:
     Item(std::string description);
     Item(const Item& other, bool deepCopy = true); // Copy constructor with deep copy by default
@@ -31,6 +36,9 @@ public:
     void setItemID(int id);
     std::string getItemName() const;
     int getItemID() const;
+
+    void setInInventory(bool inInventory);
+    bool isInInventory() const;
 
     bool operator==(const Item& other) const;
     friend std::ostream& operator<<(std::ostream& os, const Item& item);
