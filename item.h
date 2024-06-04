@@ -16,11 +16,7 @@ protected:
         int itemID;
     } itemData;
     bool isItemName;
-
-    struct ItemFlags {
-        unsigned int inInventory : 1;
-        unsigned int reserved : 7; // Reserved bits to make the total 8 bits (1 byte)
-    } flags;
+    bool inInventory;
 
 public:
     Item(std::string description);
@@ -37,13 +33,12 @@ public:
     std::string getItemName() const;
     int getItemID() const;
 
-    void setInInventory(bool inInventory);
-    bool isInInventory() const;
-
     bool operator==(const Item& other) const;
     friend std::ostream& operator<<(std::ostream& os, const Item& item);
 
     std::string getFullDescription() const override;
 };
+
+#define IS_IN_INVENTORY(item) ((item).inInventory ? "Yes" : "No")
 
 #endif /* ITEM_H_ */
