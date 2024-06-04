@@ -14,7 +14,8 @@ SOURCES += \
     infinitygauntlet.cpp \
     item.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    print_rules.cpp
 
 HEADERS += \
     GameObject.h \
@@ -26,7 +27,8 @@ HEADERS += \
     inventory.h \
     inventory.tpp \
     item.h \
-    mainwindow.h
+    mainwindow.h \
+    print_rules.h
 
 FORMS += \
     mainwindow.ui

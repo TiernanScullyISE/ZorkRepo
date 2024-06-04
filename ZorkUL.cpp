@@ -2,9 +2,11 @@
 #include "ZorkUL.h"
 #include "mainwindow.h"
 #include "InvalidDirectionException.h"
+#include "print_rules.h"
 #include <iostream>
 
 ZorkUL::ZorkUL(MainWindow *mw) : mainWindow(mw), currentRoom(nullptr) { // constructor
+    print_rules::print("Collect all the items to craft the Infinity Gauntlet to win");
     createRooms();
 }
 
