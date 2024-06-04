@@ -5,9 +5,13 @@ Item::Item(std::string description) : description(description), isItemName(true)
     itemData.itemName = new std::string(description);
 }
 
-Item::Item(const Item& other) : description(other.description), isItemName(other.isItemName) {
+Item::Item(const Item& other, bool deepCopy) : description(other.description), isItemName(other.isItemName) {
     if (isItemName) {
-        itemData.itemName = new std::string(*other.itemData.itemName);
+        if (deepCopy) {
+            itemData.itemName = new std::string(*other.itemData.itemName); // Deep copy
+        } else {
+            itemData.itemName = other.itemData.itemName; // Shallow copy
+        }
     } else {
         itemData.itemID = other.itemData.itemID;
     }
@@ -43,7 +47,6 @@ std::string Item::getShortDescription() const {
 }
 
 std::string Item::interact() const {
-    // Example interaction
     return "You interact with the item: " + description;
 }
 

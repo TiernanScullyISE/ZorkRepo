@@ -7,11 +7,10 @@
 #include <string>
 #include <iostream>
 
-class Item : public GameObject, public Interactable, public AbstractItem { // Multiple inheritance including AbstractItem
+class Item : public GameObject, public Interactable, public AbstractItem {
 protected:
-    std::string description; // protected - allows derived classes to access
+    std::string description;
 
-    // Union to store either an item name or an item ID
     union ItemData {
         std::string* itemName;
         int itemID;
@@ -20,25 +19,22 @@ protected:
 
 public:
     Item(std::string description);
-    Item(const Item& other); // Copy constructor
-    ~Item(); // Destructor to handle union's string cleanup
-    Item& operator=(const Item& other); // Assignment operator
+    Item(const Item& other, bool deepCopy = true); // Copy constructor with deep copy by default
+    ~Item();
+    Item& operator=(const Item& other);
 
-    std::string getDescription() const override; // Virtual function override - provides specific implementation
+    std::string getDescription() const override;
     std::string getShortDescription() const;
-    std::string interact() const override; // Implements Interactable's pure virtual function
+    std::string interact() const override;
 
-    // Methods for union
     void setItemName(const std::string& name);
     void setItemID(int id);
     std::string getItemName() const;
     int getItemID() const;
 
-    // Operator overloads
-    bool operator==(const Item& other) const; // Equality operator
-    friend std::ostream& operator<<(std::ostream& os, const Item& item); // Output stream operator
+    bool operator==(const Item& other) const;
+    friend std::ostream& operator<<(std::ostream& os, const Item& item);
 
-    // Implementation of pure virtual function from AbstractItem
     std::string getFullDescription() const override;
 };
 
