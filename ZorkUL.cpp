@@ -1,5 +1,7 @@
+// ZorkUL.cpp
 #include "ZorkUL.h"
 #include "mainwindow.h"
+#include "InvalidDirectionException.h"
 #include <iostream>
 
 ZorkUL::ZorkUL(MainWindow *mw) : mainWindow(mw), currentRoom(nullptr) { // constructor
@@ -86,10 +88,8 @@ void ZorkUL::setCurrentItem(Item* item) {
 }
 
 void ZorkUL::goRoom(const std::string& direction) {
-    Room* nextRoom = currentRoom->nextRoom(direction);
-    if (nextRoom == nullptr) {
-        emit consoleOutput("You can't go that way.");
-    } else {
+    try {
+        Room* nextRoom = currentRoom->nextRoom(direction);
         if ((nextRoom->shortDescription() == "Christ the Redeemer" && !hasItem("Hiking Boots")) ||
             (nextRoom->shortDescription() == "Colosseum" && !hasItem("Car")) ||
             (nextRoom->shortDescription() == "Pyramid of Giza" && !hasItem("Camel")) ||
@@ -99,6 +99,8 @@ void ZorkUL::goRoom(const std::string& direction) {
         } else {
             setCurrentRoom(nextRoom);
         }
+    } catch (const InvalidDirectionException& e) {
+        emit consoleOutput(e.what());
     }
 }
 

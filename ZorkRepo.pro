@@ -19,6 +19,7 @@ SOURCES += \
 HEADERS += \
     GameObject.h \
     Interactable.h \
+    InvalidDirectionException.h \
     Room.h \
     ZorkUL.h \
     infinitygauntlet.h \

@@ -1,4 +1,6 @@
+// Room.cpp
 #include "Room.h"
+#include "InvalidDirectionException.h"
 
 Room::Room(std::string description) : description(description), hasItem(false) {}
 
@@ -33,7 +35,7 @@ Room* Room::nextRoom(std::string direction) {
     if (exits.find(direction) != exits.end()) {
         return exits[direction];
     } else {
-        return nullptr;
+        throw InvalidDirectionException(direction);
     }
 }
 
