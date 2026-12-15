@@ -1,0 +1,11 @@
+release/Character.o
+release/Command.o
+release/CommandWords.o
+release/Room.o
+release/ZorkUL.o
+release/item.o
+release/main.o
+release/mainwindow.o
+release/qrc_resources.o
+release/moc_ZorkUL.o
+release/moc_mainwindow.o
